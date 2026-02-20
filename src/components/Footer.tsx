@@ -1,20 +1,35 @@
 import { Zap } from "lucide-react";
 import { Link } from "react-router-dom";
-
-const footerLinks = {
-  Leistungen: ["Website Redesign", "Managed Hosting", "SEO & Performance", "Domain & DNS"],
-  Unternehmen: ["Über uns", "Portfolio", "Testimonials", "Blog (bald)"],
-  Rechtliches: [
-    { label: "Impressum", to: "/impressum" },
-    { label: "Datenschutz", to: "/datenschutz" },
-    { label: "AGB", to: "/agb" },
-  ],
-};
+import { useLang } from "@/contexts/LanguageContext";
+import getasolLogo from "@/assets/getasol-logo.png";
 
 export default function Footer() {
+  const { t } = useLang();
+
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const footerLinks = {
+    [t("Leistungen", "Services")]: [
+      { label: t("Website Redesign", "Website Redesign"), id: "#services" },
+      { label: t("Managed Hosting", "Managed Hosting"), id: "#pricing" },
+      { label: "SEO & Performance", id: "#services" },
+      { label: "Domain & DNS", id: "#services" },
+    ],
+    [t("Unternehmen", "Company")]: [
+      { label: t("Über uns", "About us"), id: "#" },
+      { label: "Portfolio", id: "#portfolio" },
+      { label: t("Testimonials", "Testimonials"), id: "#testimonials" },
+      { label: t("Blog (bald)", "Blog (soon)"), id: "#" },
+    ],
+  };
+
+  const legalLinks = [
+    { label: "Impressum", to: "/impressum" },
+    { label: t("Datenschutz", "Privacy Policy"), to: "/datenschutz" },
+    { label: "AGB", to: "/agb" },
+  ];
 
   return (
     <footer className="bg-[hsl(222,35%,6%)] text-white/70">
@@ -22,19 +37,17 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg btn-accent flex items-center justify-center">
-                <Zap size={16} className="text-white" />
-              </div>
-              <span className="font-black text-lg text-white" style={{ fontFamily: "Syne, sans-serif" }}>
-                Getasol Design
-              </span>
+            <div className="flex items-center gap-2 mb-5">
+              <img src={getasolLogo} alt="Getasol Design" className="h-8 w-auto" />
             </div>
             <p className="text-sm leading-relaxed text-white/50">
-              Wir upgraden Ihren Webauftritt. Von Design bis Hosting – alles aus einer Hand.
+              {t(
+                "Wir upgraden Ihren Webauftritt. Von Design bis Hosting – alles aus einer Hand.",
+                "We upgrade your web presence. From design to hosting — everything from one source."
+              )}
             </p>
             <div className="mt-5 text-xs text-white/30">
-              © {new Date().getFullYear()} Getasol Design. Alle Rechte vorbehalten.
+              © {new Date().getFullYear()} Getasol Design. {t("Alle Rechte vorbehalten.", "All rights reserved.")}
             </div>
           </div>
 
@@ -45,49 +58,44 @@ export default function Footer() {
                 {category}
               </h4>
               <ul className="space-y-2.5">
-                {links.map((link) => {
-                  if (typeof link === "string") {
-                    return (
-                      <li key={link}>
-                        <button
-                          onClick={() => {
-                            const map: Record<string, string> = {
-                              "Website Redesign": "#services",
-                              "Managed Hosting": "#pricing",
-                              "SEO & Performance": "#services",
-                              "Domain & DNS": "#services",
-                              Portfolio: "#portfolio",
-                              Testimonials: "#testimonials",
-                            };
-                            if (map[link]) scrollTo(map[link]);
-                          }}
-                          className="text-sm text-white/50 hover:text-white transition-colors text-left"
-                        >
-                          {link}
-                        </button>
-                      </li>
-                    );
-                  }
-                  return (
-                    <li key={link.label}>
-                      <Link
-                        to={link.to}
-                        className="text-sm text-white/50 hover:text-white transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  );
-                })}
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <button
+                      onClick={() => scrollTo(link.id)}
+                      className="text-sm text-white/50 hover:text-white transition-colors text-left hover:text-[hsl(4,88%,65%)]"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
+
+          {/* Legal */}
+          <div>
+            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest" style={{ fontFamily: "Syne, sans-serif" }}>
+              {t("Rechtliches", "Legal")}
+            </h4>
+            <ul className="space-y-2.5">
+              {legalLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.to}
+                    className="text-sm text-white/50 hover:text-white hover:text-[hsl(4,88%,65%)] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/30">
-          <span>We don't change your business model — we upgrade it.</span>
-          <span>Made with ❤️ in Germany</span>
+          <span>{t("Wir verändern nicht Ihr Business – wir upgraden es.", "We don't change your business — we upgrade it.")}</span>
+          <span>{t("Mit ❤️ gemacht in Deutschland", "Made with ❤️ in Germany")}</span>
         </div>
       </div>
     </footer>

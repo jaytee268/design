@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { useLang } from "@/contexts/LanguageContext";
+import getasolLogo from "@/assets/getasol-logo.png";
 
-const navLinks = [
+const navLinksDE = [
   { label: "Leistungen", href: "#services" },
   { label: "Portfolio", href: "#portfolio" },
   { label: "Warum Website?", href: "#why" },
@@ -9,10 +11,21 @@ const navLinks = [
   { label: "FAQ", href: "#faq" },
   { label: "Kontakt", href: "#contact" },
 ];
+const navLinksEN = [
+  { label: "Services", href: "#services" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Why Website?", href: "#why" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { lang, setLang, t } = useLang();
+
+  const navLinks = lang === "de" ? navLinksDE : navLinksEN;
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -38,15 +51,14 @@ export default function Navbar() {
         {/* Logo */}
         <a
           href="#"
-          className="flex items-center gap-2 group"
+          className="flex items-center group"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
         >
-          <div className="w-9 h-9 rounded-lg btn-accent flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Zap size={18} className="text-white" />
-          </div>
-          <span className="font-bold text-xl text-white tracking-tight" style={{ fontFamily: "Syne, sans-serif" }}>
-            Getasol<span className="text-gradient-teal"> Design</span>
-          </span>
+          <img
+            src={getasolLogo}
+            alt="Getasol Design"
+            className="h-10 w-auto group-hover:scale-105 transition-transform drop-shadow-lg"
+          />
         </a>
 
         {/* Desktop nav */}
@@ -55,20 +67,36 @@ export default function Navbar() {
             <button
               key={link.href}
               onClick={() => handleNav(link.href)}
-              className="text-sm text-white/70 hover:text-white transition-colors font-medium tracking-wide"
+              className="text-sm text-white/70 hover:text-white transition-colors font-medium tracking-wide relative group"
             >
               {link.label}
+              <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-[hsl(4,88%,55%)] group-hover:w-full transition-all duration-300 rounded-full" />
             </button>
           ))}
         </div>
 
-        {/* CTA */}
+        {/* CTA + Lang toggle */}
         <div className="hidden lg:flex items-center gap-3">
+          {/* Language toggle */}
+          <div className="flex items-center bg-white/10 rounded-lg overflow-hidden border border-white/10">
+            <button
+              onClick={() => setLang("de")}
+              className={`px-3 py-1.5 text-xs font-bold transition-all ${lang === "de" ? "btn-accent" : "text-white/50 hover:text-white"}`}
+            >
+              DE
+            </button>
+            <button
+              onClick={() => setLang("en")}
+              className={`px-3 py-1.5 text-xs font-bold transition-all ${lang === "en" ? "btn-accent" : "text-white/50 hover:text-white"}`}
+            >
+              EN
+            </button>
+          </div>
           <button
             onClick={() => handleNav("#contact")}
             className="btn-accent px-5 py-2.5 rounded-lg text-sm font-semibold"
           >
-            Jetzt starten
+            {t("Jetzt starten", "Get Started")}
           </button>
         </div>
 
@@ -93,11 +121,26 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
+          {/* Mobile lang toggle */}
+          <div className="flex gap-2 pt-1">
+            <button
+              onClick={() => setLang("de")}
+              className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all ${lang === "de" ? "btn-accent" : "border border-white/20 text-white/50"}`}
+            >
+              🇩🇪 Deutsch
+            </button>
+            <button
+              onClick={() => setLang("en")}
+              className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all ${lang === "en" ? "btn-accent" : "border border-white/20 text-white/50"}`}
+            >
+              🇬🇧 English
+            </button>
+          </div>
           <button
             onClick={() => handleNav("#contact")}
             className="btn-accent px-5 py-3 rounded-lg text-sm font-semibold mt-2"
           >
-            Jetzt starten
+            {t("Jetzt starten", "Get Started")}
           </button>
         </div>
       )}
