@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
-import getasolLogo from "@/assets/getasol-logo.png";
+const getasolLogo = "/logo%20Design.png";
 
 const navLinksDE = [
   { label: "Leistungen", href: "#services" },
@@ -80,16 +80,16 @@ export default function Navbar() {
           {/* Language toggle */}
           <div className="flex items-center bg-white/10 rounded-lg overflow-hidden border border-white/10">
             <button
-              onClick={() => setLang("de")}
-              className={`px-3 py-1.5 text-xs font-bold transition-all ${lang === "de" ? "btn-accent" : "text-white/50 hover:text-white"}`}
-            >
-              DE
-            </button>
-            <button
               onClick={() => setLang("en")}
               className={`px-3 py-1.5 text-xs font-bold transition-all ${lang === "en" ? "btn-accent" : "text-white/50 hover:text-white"}`}
             >
               EN
+            </button>
+            <button
+              onClick={() => setLang("de")}
+              className={`px-3 py-1.5 text-xs font-bold transition-all ${lang === "de" ? "btn-accent" : "text-white/50 hover:text-white"}`}
+            >
+              DE
             </button>
           </div>
           <button
@@ -124,16 +124,16 @@ export default function Navbar() {
           {/* Mobile lang toggle */}
           <div className="flex gap-2 pt-1">
             <button
-              onClick={() => setLang("de")}
-              className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all ${lang === "de" ? "btn-accent" : "border border-white/20 text-white/50"}`}
-            >
-              🇩🇪 Deutsch
-            </button>
-            <button
               onClick={() => setLang("en")}
               className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all ${lang === "en" ? "btn-accent" : "border border-white/20 text-white/50"}`}
             >
               🇬🇧 English
+            </button>
+            <button
+              onClick={() => setLang("de")}
+              className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all ${lang === "de" ? "btn-accent" : "border border-white/20 text-white/50"}`}
+            >
+              🇩🇪 Deutsch
             </button>
           </div>
           <button

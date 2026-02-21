@@ -9,13 +9,13 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  lang: "de",
+  lang: "en",
   setLang: () => {},
-  t: (de) => de,
+  t: (_, en) => en,
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("de");
+  const [lang, setLang] = useState<Lang>("en");
   const t = (de: string, en: string) => (lang === "de" ? de : en);
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>
